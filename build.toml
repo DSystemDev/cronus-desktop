@@ -1,0 +1,53 @@
+[build]
+default_target = "all"              # "all" | "kernel" | "ulib" | "user" | "rootfs" | "cd" | "usb"
+pack_rootfs = true                  # pack rootfs/ into bootdisk/boot/rootfs.tar
+
+# programs of bootdisk/bin to add to rootfs.tar as /bin/NAME
+rootfs_programs = [
+    "about.elf", "admin.elf", "append.elf", "cp.elf", "cpuinfo.elf", "disk.elf", "echo.elf", "file.elf", "ls.elf", "mem.elf",
+    "mkdir.elf", "mount.elf", "mv.elf", "programs.elf", "pwd.elf", "reboot.elf", "remount.elf", "rm.elf", "rmdir.elf", 
+    "root.elf", "shutdown.elf", "sysbroker.elf", "time.elf", "timer.elf", "timezone.elf", "touch.elf", "udpsend.elf",
+    "umount.elf", "unroot.elf", "write.elf"
+]
+
+debug = false
+ulib_out = "bootdisk/lib/libulib.a"
+user_out = "bootdisk/bin"
+kernel_out = "bootdisk/boot/kernel64.bin"
+iso_out = "cronus-desktop.iso"
+usb_out = "usbstick.img"            # target "usb": GPT image with one FAT32 ESP made from bootdisk/
+fstool = "fstool"                   # FAT image tool used by target "usb"
+
+[flags]
+d_base = [
+    "-c",
+    "-mtriple=x86_64-none-elf",
+    "-nodefaultlib",
+    "--boundscheck=off",
+    "--disable-red-zone",
+    "--use-ctors=0",
+    "--fno-exceptions",
+    "--nogc",
+    "-mcpu=x86-64",
+    "-mattr=-avx,-avx2,-fma",
+]
+d_release = ["-release", "-O3"]
+d_debug = ["-O0", "-g", "-d-debug"]
+d_kernel = ["-I=kernel/src", "-code-model=kernel"]
+d_ulib = ["-I=ulib/src", "--d-version=CRONUS", "--d-version=DIOS"]
+d_user = ["-I=ulib/src", "--d-version=CRONUS", "--d-version=DIOS"]
+ld_kernel = [
+    "-m", "elf_x86_64",
+    "-z", "max-page-size=0x1000",
+    "-static",
+    "--gc-sections",
+    "-nostdlib",
+]
+ld_user = [
+    "-m", "elf_x86_64",
+    "-z", "max-page-size=0x1000",
+    "-static",
+    "--gc-sections",
+    "-u", "_start",
+]
+nasm = ["-f", "elf64"]

@@ -1,6 +1,7 @@
 # Compiled Object files
 *.o
 *.obj
+o-elf-x86_64/
 
 # Compiled Dynamic libraries
 *.so
@@ -22,3 +23,6 @@ docs/
 
 # Code coverage
 *.lst
+
+# Output directory
+bootdisk/
