@@ -27,8 +27,10 @@ docs/
 # Output directory
 bootdisk/
 
-# Scripts
+# Shell scripts
+*.sh
 *.bat
+*.ps1
 
 # Disk images
 *.img
