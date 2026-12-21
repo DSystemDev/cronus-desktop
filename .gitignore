@@ -26,3 +26,17 @@ docs/
 
 # Output directory
 bootdisk/
+
+# Scripts
+*.bat
+
+# Disk images
+*.img
+*.vdi
+*.iso
+
+# Firmware
+OVMF.fd
+
+# QEMU files
+*.pcap
