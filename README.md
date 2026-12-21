@@ -6,8 +6,6 @@ This project was born as a revamped and reorganized version of [DIOS](https://gi
 
 **Important Disclaimer:** Cronus is an experimental software in alpha stage. At present, it is not much of a user-friendly system that an average person can install on their computer in place of Windows. Use with care.
 
-## Screenshots
-
 [![Screenshot1](media/screenshot1.jpg?raw=true)](media/screenshot1.jpg?raw=true)
 
 ## Notes
