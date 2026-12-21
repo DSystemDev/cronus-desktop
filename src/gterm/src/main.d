@@ -1259,7 +1259,7 @@ int main(string[] args)
     }
     else
     {
-        termPutString("GTerm - DIOS Terminal\n");
+        termPutString("GTerm - Cronus Terminal\n");
         termPutString("Enter 'help' to list the built-in commands.\n");
         prompt();
     }
