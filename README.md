@@ -46,7 +46,7 @@ Kernel:
 - Built-in VBoxVGA driver with dynamic screen resizing - no need to install VirtualBox Guest Additions
 - Ethernet interface; Realtek RTL8168 and Intel e1000 drivers
 - IPv4, DHCP, ICMP, UDP, TCP, DNS
-- Client-server based audio stack; Intel High Definition Audio and AC'97 drivers.
+- Client-server audio stack; Intel High Definition Audio and AC'97 drivers.
 
 Userland:
 
