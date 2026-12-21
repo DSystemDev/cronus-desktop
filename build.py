@@ -20,7 +20,7 @@ DEFAULT_CONFIG_PATH = ROOT / "build.toml"
 
 SRC_KERNEL = ROOT / "kernel" / "src"
 SRC_ULIB = ROOT / "ulib" / "src"
-SRC_USER = ROOT / "user" / "src"
+SRC_USER = ROOT / "src"
 OBJ = ROOT / "o-elf-x86_64"
 OBJ_KERNEL = OBJ / "kernel"
 OBJ_ULIB = OBJ / "ulib"
