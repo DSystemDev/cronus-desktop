@@ -1,0 +1,52 @@
+{
+    "name": "blackboard",
+    "description": "A simple drawing application",
+    "homepage": "",
+    "license": "Unlicense",
+    "authors": [
+        "Timur Gafarov"
+    ],
+    
+    "importPaths": [
+        "src", "../../ulib/src"
+    ],
+    
+    "sourcePaths": [
+        "src", "../../ulib/src"
+    ],
+    
+    "buildRequirements": [
+        "allowWarnings"
+    ],
+    
+    "targetType": "executable",
+    "targetName": "blackboard.elf",
+    
+    "dflags-ldc": [
+        "-mtriple=x86_64-none-elf",
+        "-nodefaultlib",
+        "--boundscheck=off",
+        "--disable-red-zone",
+        "--use-ctors=0",
+        "--fno-exceptions",
+        "--nogc",
+        "-link-internally",
+        "-defaultlib=",
+        "-J=./embed"
+    ],
+
+    "lflags": [
+        "-m", "elf_x86_64",
+        "-T", "linker.ld",
+        "-z", "max-page-size=0x1000",
+        "-static",
+        "--gc-sections",
+        "-u", "_start",
+        "../../bootdisk/lib/libulib.a"
+    ],
+    
+    "postBuildCommands-windows": [
+        "move /Y blackboard.elf.exe blackboard.elf",
+        "copy /Y blackboard.elf ..\\..\\bootdisk\\bin\\blackboard.elf"
+    ]
+}
