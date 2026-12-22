@@ -17,6 +17,9 @@ echo "This will rewrite partition ${PART}."
 confirm -d n "Continue?"
 echo "----------------------"
 
+echo "Remounting the primary partition ${PART}..."
+remount ${PART} rw
+
 echo "Updating the system..."
 copytree / /mnt/${PART}
 rm /mnt/${PART}/install.ss
