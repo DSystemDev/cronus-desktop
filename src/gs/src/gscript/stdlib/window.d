@@ -46,7 +46,7 @@ private struct GsWindowModule
     GsWindow* active;
 }
 
-/// The `window` object: opens and draws simple DIOS graphics windows.
+/// The `window` object: opens and draws simple graphics windows.
 GsPlainObject* gsCreateWindow(Arena* arena)
 {
     GsWindowModule* context = arena.create!GsWindowModule();

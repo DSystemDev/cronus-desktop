@@ -27,7 +27,7 @@ DEALINGS IN THE SOFTWARE.
 */
 module main;
 
-import ulib.sys.dios;
+import ulib.sys;
 
 // rm FILE... - delete files (not directories)
 int main(string[] args)

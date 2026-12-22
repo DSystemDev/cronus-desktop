@@ -28,7 +28,7 @@ DEALINGS IN THE SOFTWARE.
 module main;
 
 import ldc.llvmasm;
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.core.io;
 
 struct DiagFlag

@@ -28,7 +28,7 @@ DEALINGS IN THE SOFTWARE.
 
 module main;
 
-import ulib.sys.dios;
+import ulib.sys;
 import gscript.arena;
 import gscript.vec;
 import gscript.strutil;
@@ -37,7 +37,7 @@ import gscript;
 import gscript.sysutil;
 
 enum string usage =
-    "GScript for DIOS\n" ~
+    "GScript compiler and VM\n" ~
     "Usage: gs [options] FILE [-- ARGS...]\n" ~
     "  FILE          a script (.gs) or compiled bytecode (.gsc)\n" ~
     "  -c            compile FILE to bytecode without running it\n" ~

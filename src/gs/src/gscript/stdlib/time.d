@@ -33,7 +33,7 @@ import gscript.dynamic;
 import gscript.vm;
 import gscript.sysutil;
 
-/// The `time` object. DIOS keeps UTC time only, so the `local` flag of datetime() has no effect.
+/// The `time` object. Cronus keeps UTC time only, so the `local` flag of datetime() has no effect.
 GsPlainObject* gsCreateTime(Arena* arena)
 {
     GsPlainObject* o = gsNewPlainObject(arena);

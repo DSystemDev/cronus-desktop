@@ -27,7 +27,7 @@ DEALINGS IN THE SOFTWARE.
 */
 module main;
 
-import ulib.sys.dios;
+import ulib.sys;
 
 enum uint FS_PATH_MAX = 256;
 

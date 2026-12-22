@@ -1,6 +1,6 @@
 {
     "name": "sysaudio",
-    "description": "DIOS audio server and mixer",
+    "description": "Cronus audio server and mixer",
     "homepage": "",
     "license": "Unlicense",
     "authors": [

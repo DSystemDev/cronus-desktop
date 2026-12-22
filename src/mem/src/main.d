@@ -27,7 +27,7 @@ DEALINGS IN THE SOFTWARE.
 */
 module main;
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.core.io;
 
 int main(string[] args)

@@ -32,7 +32,7 @@ module main;
  * `time -u` prints time since the system boot.
  */
 
-import ulib.sys.dios;
+import ulib.sys;
 
 int main(string[] args)
 {

@@ -28,7 +28,7 @@ DEALINGS IN THE SOFTWARE.
 
 module gscript.vm;
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.libc.math;
 import ulib.libc.string;
 

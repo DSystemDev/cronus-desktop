@@ -26,7 +26,7 @@ For more information, please refer to <https://unlicense.org>
 
 module gscript.vec;
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.libc.string;
 
 import gscript.arena;

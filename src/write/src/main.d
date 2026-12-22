@@ -27,7 +27,7 @@ DEALINGS IN THE SOFTWARE.
 */
 module main;
 
-import ulib.sys.dios;
+import ulib.sys;
 
 enum size_t TEXT_MAX = 300;     // the argument string of a program is shorter than 256 bytes anyway
 

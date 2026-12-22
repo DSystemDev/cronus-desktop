@@ -27,7 +27,7 @@ DEALINGS IN THE SOFTWARE.
 */
 module main;
 
-import ulib.sys.dios;
+import ulib.sys;
 
 enum string TIMEZONE_FILE = "/kernel/timezone.txt";
 enum size_t TIMEZONE_FILE_MAX = 16;

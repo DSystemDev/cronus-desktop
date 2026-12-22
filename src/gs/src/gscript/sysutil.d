@@ -28,7 +28,7 @@ DEALINGS IN THE SOFTWARE.
 
 module gscript.sysutil;
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.libc.string;
 
 import gscript.arena;

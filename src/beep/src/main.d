@@ -39,7 +39,7 @@ module main;
 
 import ulib.core.io;
 import ulib.core.conv;
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.audio;
 import ulib.math;
 

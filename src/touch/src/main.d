@@ -27,7 +27,7 @@ DEALINGS IN THE SOFTWARE.
 */
 module main;
 
-import ulib.sys.dios;
+import ulib.sys;
 
 // touch FILE... - create empty files. Files that exist are left alone (the time is not changed).
 int main(string[] args)

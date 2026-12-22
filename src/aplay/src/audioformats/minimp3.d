@@ -8,7 +8,7 @@
   minimp3 from audio-formats library: https://github.com/AuburnSounds/audio-formats
   Translated to D by Guillaume Piolat.
   Stripped down a bit for the needs of audio-formats.
-  DIOS port by Timur Gafarov.
+  DIOS/Cronus port by Timur Gafarov.
 */
 module audioformats.minimp3;
 

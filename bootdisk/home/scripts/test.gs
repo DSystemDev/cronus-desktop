@@ -1,4 +1,4 @@
-let words = ["DIOS", "runs", "GScript"];
+let words = ["Cronus", "runs", "GScript"];
 print words;
 print string(3.5) ~ "!";
 print chr(65);

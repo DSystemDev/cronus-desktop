@@ -72,7 +72,7 @@ module main;
  * share the input with the foreground one, so they should not read keys.
  */
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.gfx;
 import ulib.text.str;
 import ulib.text.utf8;

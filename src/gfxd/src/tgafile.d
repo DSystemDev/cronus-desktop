@@ -27,7 +27,7 @@ DEALINGS IN THE SOFTWARE.
 */
 module tgafile;
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.gfx;
 
 /**

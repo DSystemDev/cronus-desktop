@@ -27,7 +27,7 @@ DEALINGS IN THE SOFTWARE.
 */
 module cursor;
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.gfx;
 import tgafile;
 

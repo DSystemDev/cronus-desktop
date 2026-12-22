@@ -27,12 +27,12 @@ DEALINGS IN THE SOFTWARE.
 */
 
 /*
- * DIOS image viewer.
+ * Cronus image viewer.
  * Supports only TGA format at the moment (both raw RGB and RLE-compressed).
  */
 module main;
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.gfx;
 
 // Icon

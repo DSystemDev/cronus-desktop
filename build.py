@@ -598,7 +598,7 @@ def build_iso(iso_out: Path, kernel_out: Path):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Build the DIOS kernel, ulib runtime, user programs and the boot disk folder (bootdisk/); "
+        description="Build the Cronus kernel, ulib runtime, user programs and the boot disk folder (bootdisk/); "
                     "target 'cd' makes an ISO of it."
     )
     parser.add_argument(

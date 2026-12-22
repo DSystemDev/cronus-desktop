@@ -26,8 +26,7 @@ For more information, please refer to <https://unlicense.org>
 module main;
 
 /*
- * DIOS Desktop Manager.
- * Work-in-progress.
+ * Cronus Desktop Manager.
  */
 
 import ulib.core.io;

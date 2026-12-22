@@ -47,7 +47,7 @@ DEALINGS IN THE SOFTWARE.
  */
 module main;
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.gfx;
 
 // Icon

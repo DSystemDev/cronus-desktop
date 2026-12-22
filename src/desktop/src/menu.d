@@ -37,7 +37,7 @@ For more information, please refer to <https://unlicense.org>
  */
 module menu;
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.core.memory;
 import ulib.core.ownership;
 import ulib.container.array;
@@ -242,7 +242,7 @@ class MenuHeader: Widget
         int titleH = fontHeight(&titleFont);
         int subH = fontHeight(&bodyFont);
         int top = (c.height - (titleH + 4 + subH)) / 2;
-        fontDraw(&titleFont, &c, "DIOS", 76, top, menuText);
+        fontDraw(&titleFont, &c, "Cronus", 76, top, menuText);
         fontDraw(&bodyFont, &c, "Applications", 77, top + titleH + 4, 0x00B8C4E0);
 
         c.hline(0, c.height - 1, c.width, menuBorder);

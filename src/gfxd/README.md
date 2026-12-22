@@ -1,4 +1,4 @@
-# GFXD - Graphics for DIOS
+# GFXD - Cronus Graphics Daemon
 
 GFXD is a graphics server and a window manager that allows other applications to draw graphics.
 

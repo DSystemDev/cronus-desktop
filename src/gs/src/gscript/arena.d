@@ -47,7 +47,7 @@ DEALINGS IN THE SOFTWARE.
  */
 module gscript.arena;
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.libc.string;
 
 import gscript.dynamic;

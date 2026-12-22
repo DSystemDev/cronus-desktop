@@ -1,6 +1,6 @@
-# GScript for DIOS
+# GScript for Cronus
 
-`gs` is a port of the GScript3 scripting language to DIOS. It compiles and runs `.gs` scripts and `.gsc` bytecode files.
+`gs` is a port of the GScript3 scripting language. It compiles and runs `.gs` scripts and `.gsc` bytecode files.
 
     gs hello.gs                 compile and run
     gs -c hello.gs              compile only, write hello.gsc (needs a read-write volume)

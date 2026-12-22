@@ -52,7 +52,7 @@ module render;
  * Image loading, fonts, window decorations, alpha blending: all of that goes here.
  */
 
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.gfx;
 import wm;
 import cursor;

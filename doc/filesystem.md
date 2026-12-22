@@ -2,7 +2,7 @@
 
 Cronus implements a virtual filesystem conceptually analogous to Unix filesystem. The root is `/`. The following standard directories are used:
 
-- `/bin` - contains programs. These are system services and utilities provided with the OS. Programs in DIOS are ELF64 binaries with `*.elf` extension. Extension can be omitted when run from the shell, so all programs in `/bin` are treated as system commands, like in Unix.
+- `/bin` - contains programs. These are system services and utilities provided with the OS. Programs in Cronus are ELF64 binaries with `*.elf` extension. Extension can be omitted when run from the shell, so all programs in `/bin` are treated as system commands, like in Unix.
 - `/boot` - contains boot files: the kernel and the bootloader for BIOS.
 - `/EFI` - contains the bootloader binary for UEFI.
 - `/etc` - contains data and configuration files used by the programs:

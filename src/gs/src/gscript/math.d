@@ -29,11 +29,7 @@ DEALINGS IN THE SOFTWARE.
 module gscript.math;
 
 import ulib.libc.math;
-import ulib.sys.dios;
-
-/**
- * Math that the DIOS libc does not provide (exp, log, pow), plus the small helpers the VM needs.
- */
+import ulib.sys;
 
 enum double GS_LN2 = 0.6931471805599453;
 enum double GS_LN10 = 2.302585092994046;

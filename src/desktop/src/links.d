@@ -26,7 +26,7 @@ For more information, please refer to <https://unlicense.org>
 module links;
 
 import ulib.logger;
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.gfx;
 import ulib.text.str;
 import ulib.text.utils;
