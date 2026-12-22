@@ -41,7 +41,7 @@ module main;
 import ulib.core.memory;
 import ulib.core.io;
 import ulib.container.array;
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.gfx.image;
 import ulib.text;
 import ulib.ui;

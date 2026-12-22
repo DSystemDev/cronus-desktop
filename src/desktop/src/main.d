@@ -32,10 +32,8 @@ module main;
 
 import ulib.core.io;
 import ulib.logger;
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.gfx;
-import ulib.sys.dios.notification;
-import ulib.sys.dios.powerctl;
 import image;
 import config;
 import wallpaper;

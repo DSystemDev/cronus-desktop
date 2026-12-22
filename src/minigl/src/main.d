@@ -40,8 +40,7 @@ private enum _iconData = cast(immutable(ubyte)[]) import("icon.tga");
 @(section(".icon"))
 immutable ubyte[_iconData.length] embeddedIcon = _iconData;
 
-import ulib.sys.dios;
-import ulib.sys.dios.scancodes;
+import ulib.sys;
 import ulib.gfx;
 import ulib.core.file;
 import ulib.core.memory;

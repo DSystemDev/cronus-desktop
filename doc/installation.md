@@ -2,7 +2,7 @@
 
 Cronus can be installed on a SATA disk while running in the live USB mode. This is currently a manual task that is not meant for beginners. Don't try it unless you fully understand what you are doing.
 
-**Warning! Install Cronus at your own risk! The system is experimental and unstable.**
+**Warning! Install Cronus at your own risk! The system is experimental and not guaranteed to support all computers.**
 
 **Warning! This process may change in the future.**
 

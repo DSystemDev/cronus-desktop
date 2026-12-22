@@ -12,7 +12,7 @@
 */
 module audioformats.minimp3;
 
-import ulib.sys.dios.mem;
+import ulib.sys.mem;
 
 nothrow:
 @nogc:

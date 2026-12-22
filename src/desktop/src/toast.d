@@ -26,7 +26,7 @@ For more information, please refer to <https://unlicense.org>
 module toast;
 
 import ulib.gfx;
-import ulib.sys.dios.syscall;
+import ulib.sys.syscall;
 import config;
 
 struct DesktopToast
