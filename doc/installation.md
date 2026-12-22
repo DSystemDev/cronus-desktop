@@ -63,7 +63,7 @@ Add a primary FAT32 partition (that will be seen to the system as `sata0p2`):
 
 ```
 padd sata0 rest data
-mkfs sata0p2 DIOS yes
+mkfs sata0p2 CRONUS yes
 ```
 
 ## Part 2. Copying the System
