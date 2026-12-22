@@ -2,9 +2,9 @@
 
 Cronus Desktop is a graphical operating system for x86_64 fully written in [D language](https://dlang.org).
 
-This project was born as a revamped and reorganized version of [DIOS](https://github.com/gecko0307/dios). Cronus has a relatively stable system core and is currently in a process of migration to the DSystemDev organization founded to host all of its components, including [the kernel](https://github.com/DSystemDev/kernel), [ulib runtime library](https://github.com/DSystemDev/ulib), userland software, scripts, and the integrated build system. This repository provides a workflow for building the desktop distribution of Cronus ready to copy on a boot medium such as a USB drive.
+This project was born as a revamped and reorganized version of [DIOS](https://github.com/gecko0307/dios). Cronus has a relatively stable system core and is currently in a process of migration to the DSystemDev organization established to host all of its components, including [the kernel](https://github.com/DSystemDev/kernel), [ulib runtime library](https://github.com/DSystemDev/ulib), userland software, scripts, and the integrated build system. This repository provides a workflow for building the desktop distribution of Cronus ready to copy on a boot medium such as a USB drive.
 
-**Important Disclaimer:** Cronus is an experimental software in alpha stage. At present, it is not much of a user-friendly system that an average person can install on their computer in place of Windows. Use with care.
+**Important note**: Cronus is experimental software currently in an alpha stage. At this time, the system is not sufficiently user-friendly for an average user to install it on their computer as a replacement for Windows. Use with caution.
 
 [![Screenshot1](media/screenshot1.jpg?raw=true)](media/screenshot1.jpg?raw=true)
 
