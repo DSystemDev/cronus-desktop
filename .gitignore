@@ -1,14 +1,14 @@
-# Compiled Object files
+# Compiled object files
 *.o
 *.obj
 o-elf-x86_64/
 
-# Compiled Dynamic libraries
+# Compiled dynamic libraries
 *.so
 *.dylib
 *.dll
 
-# Compiled Static libraries
+# Compiled static libraries
 *.a
 *.lib
 
@@ -24,7 +24,7 @@ docs/
 # Code coverage
 *.lst
 
-# Output directory
+# Output artifacts
 bootdisk/
 
 # Shell scripts
