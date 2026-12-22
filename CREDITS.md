@@ -1,6 +1,6 @@
 # Credits
 
-## DIOS Kernel
+## The Kernel
 
 - Creator and maintainer of the DIOS/Cronus kernel - [Timur Gafarov aka gecko0307](https://github.com/gecko0307/)
 
