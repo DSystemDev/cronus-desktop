@@ -1,8 +1,8 @@
 echo "----------------------"
-echo "|   DIOS Installer   |"
+echo "|  Cronus Installer  |"
 echo "----------------------"
 echo "This script will install the system to disk."
-echo "This is not recommended if you are just starting out with DIOS!"
+echo "This is not recommended if you are just starting out with Cronus"
 confirm -d n "Continue?"
 echo "----------------------"
 
@@ -29,7 +29,7 @@ echo "Creating a primary partition ${DISK}p1..."
 padd ${DISK} rest esp
 
 echo "Formatting the primary partition ${DISK}p1..."
-mkfs ${DISK}p1 DIOS yes
+mkfs ${DISK}p1 CRONUS yes
 
 echo "Mounting the primary partition ${DISK}p1..."
 mount ${DISK}p1 ${DISK}p1 rw
