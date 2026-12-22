@@ -30,7 +30,7 @@ These functions are wrappers of the corresponding system calls.
 
 `int chClose(int ch)` - closes the channel. Processes still writing to it lose their output (their writes fail). The channel is also closed when its host process exits.
 
-## ulib.sys.dios.io
+## ulib.sys.io
 
 Cronus provides a higher-level output functions to print variables of different types.
 

@@ -4,7 +4,7 @@
 
 `void* ubrk(void* newBreak)`
 
-## ulib.sys.dios.alloc
+## ulib.sys.alloc
 
 Heap allocator like C's `malloc`/`free`. Thread-safe.
 
@@ -20,7 +20,7 @@ Heap allocator like C's `malloc`/`free`. Thread-safe.
 
 `bool uheapGetStats(UHeapStats* stats)`
 
-## ulib.sys.dios.mem
+## ulib.sys.mem
 
 Memory helper functions.
 

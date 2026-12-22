@@ -5,7 +5,7 @@ Games are essentially graphical applications that respond to user actions in rea
 Consistent framerates in games require careful main loop and time management. ulib provides all necessary functions for that. You can use the following template for frame-paced interactive real-time applications:
 
 ```d
-import ulib.sys.dios;
+import ulib.sys;
 import ulib.core.io;
 import ulib.gfx;
 import ulib.time.timer;
