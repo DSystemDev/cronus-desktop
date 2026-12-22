@@ -1,6 +1,8 @@
 [submodule "kernel"]
 	path = kernel
 	url = https://github.com/DSystemDev/kernel.git
+	branch = main
 [submodule "ulib"]
 	path = ulib
 	url = https://github.com/DSystemDev/ulib.git
+	branch = main
