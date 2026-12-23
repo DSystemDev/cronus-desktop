@@ -31,71 +31,132 @@ import ulib.core.file;
 
 enum uint PROBE_MAX_BYTES = 1088;
 
-// Sequential file wrapper that allows non-destructive peeking at the start of a stream
+// Read-ahead buffer. File reads are the one thing that can make the player wait for long (a slow USB stick),
+// so they are done in big pieces, and (see prefetch) preferably when a lot of sound is already queued.
+// Reads of this size or more go straight to the caller's memory.
+enum uint STREAM_BUF_BYTES = 32768;
+
+// One player instance plays one file at a time; the buffer is static so that it is not on the stack
+__gshared ubyte[STREAM_BUF_BYTES] streamBuf;
+
+// Sequential buffered file reader, which also allows non-destructive peeking at the start of a stream
 struct StreamReader
 {
     File file;
-    ubyte[PROBE_MAX_BYTES] probeBuf;
-    size_t probeLen;
-    size_t probePos;
-    bool eof;
+    ubyte* buf;
+    size_t pos;             // next byte to hand out
+    size_t len;             // bytes in the buffer
+    bool fileEof;           // the file has nothing more to read
 
     void init(File f)
     {
         file = f;
-        probeLen = 0;
-        probePos = 0;
-        eof = false;
+        buf = streamBuf.ptr;
+        pos = 0;
+        len = 0;
+        fileEof = false;
     }
 
-    // Fills up to `want` bytes into probeBuf without consuming them
+    // True when there is nothing more to get: the file is exhausted and the buffer is empty
+    @property bool eof() const
+    {
+        return fileEof && pos >= len;
+    }
+
+    // Reads more of the file into the buffer (after moving what is left to its start).
+    // False on a read error; the buffer stays as it was.
+    private bool fill()
+    {
+        if (fileEof)
+            return true;
+        if (pos > 0)
+        {
+            size_t left = len - pos;
+            for (size_t i = 0; i < left; i++)
+                buf[i] = buf[pos + i];
+            len = left;
+            pos = 0;
+        }
+        auto r = file.read(buf[len .. STREAM_BUF_BYTES]);
+        if (!r.success)
+            return false;
+        if (r.value == 0)
+            fileEof = true;
+        len += r.value;
+        return true;
+    }
+
+    // Tops the buffer up if it is less than half full. For the player's main loop to call at moments when
+    // waiting for the disk does no harm (the audio ring is nearly full). A failure is not reported here:
+    // the next read tries again and reports it.
+    void prefetch()
+    {
+        if (!fileEof && len - pos < STREAM_BUF_BYTES / 2)
+            fill();
+    }
+
+    // Makes up to `want` bytes available without consuming them
     size_t peek(const(ubyte)** outPtr, size_t want)
     {
-        if (want > probeBuf.length)
-            want = probeBuf.length;
+        if (want > STREAM_BUF_BYTES)
+            want = STREAM_BUF_BYTES;
 
-        while (probeLen < want && !eof)
+        while (len - pos < want && !fileEof)
         {
-            auto r = file.read(probeBuf[probeLen .. want]);
-            if (!r.success || r.value == 0)
+            if (!fill())
             {
-                eof = true;
+                fileEof = true;
                 break;
             }
-            probeLen += r.value;
         }
-        *outPtr = probeBuf.ptr;
-        return probeLen;
+        *outPtr = buf + pos;
+        size_t avail = len - pos;
+        return avail < want ? avail : want;
     }
 
-    // Reads up to dst.length bytes, draining buffered probe bytes first
+    // Reads up to dst.length bytes (fewer at the end of the file, or when that is what the buffer holds)
     bool read(ubyte[] dst, out size_t bytesRead)
     {
         bytesRead = 0;
         if (dst.length == 0)
             return true;
 
-        if (probePos < probeLen)
+        size_t avail = len - pos;
+        if (avail > 0)
         {
-            size_t avail = probeLen - probePos;
             size_t take = dst.length < avail ? dst.length : avail;
             for (size_t i = 0; i < take; i++)
-                dst[i] = probeBuf[probePos + i];
-            probePos += take;
-            bytesRead += take;
+                dst[i] = buf[pos + i];
+            pos += take;
+            bytesRead = take;
             if (bytesRead == dst.length)
                 return true;
         }
 
-        if (eof)
+        if (fileEof)
             return true;
 
-        auto r = file.read(dst[bytesRead .. $]);
-        if (!r.success)
-            return false;
-        if (r.value == 0)
-            eof = true;
-        bytesRead += r.value;
+        size_t rest = dst.length - bytesRead;
+        if (rest >= STREAM_BUF_BYTES)
+        {
+            // A big request: no point in copying it through the buffer
+            auto r = file.read(dst[bytesRead .. $]);
+            if (!r.success)
+                return false;
+            if (r.value == 0)
+                fileEof = true;
+            bytesRead += r.value;
+            return true;
+        }
+
+        if (!fill())
+            return bytesRead > 0;       // what we have is good; the error comes with the next read
+        avail = len - pos;
+        size_t take = rest < avail ? rest : avail;
+        for (size_t i = 0; i < take; i++)
+            dst[bytesRead + i] = buf[pos + i];
+        pos += take;
+        bytesRead += take;
         return true;
     }
 
@@ -112,15 +173,22 @@ struct StreamReader
         return true;
     }
 
-    bool skipBytes(ulong len)
+    bool skipBytes(ulong n)
     {
-        ubyte[256] scratch;
-        while (len > 0)
+        while (n > 0)
         {
-            size_t n = len < scratch.length ? cast(size_t)len : scratch.length;
-            if (!readExact(scratch.ptr, n))
-                return false;
-            len -= n;
+            size_t avail = len - pos;
+            if (avail == 0)
+            {
+                if (fileEof || !fill())
+                    return false;
+                avail = len - pos;
+                if (avail == 0)
+                    return false;
+            }
+            size_t d = n < avail ? cast(size_t)n : avail;
+            pos += d;
+            n -= d;
         }
         return true;
     }

@@ -40,6 +40,12 @@ import dec_mod;
 enum uint PAUSE_MS  = 5;
 enum ulong STALL_MS = 3000;
 
+// How much sound the stream may queue ahead. The kernel runs one thing at a time, so while another program
+// is inside a long disk read nobody can refill the stream; the more is queued, the longer such a stall can
+// be without a gap. A stream holds at most STREAM_MAX_BYTES (the kernel's limit).
+enum uint  RING_SECONDS    = 3;
+enum ulong STREAM_MAX_BYTES = 1024 * 1024;
+
 // Add future formats here
 immutable Decoder[] DECODERS = [
     WAV_DECODER,
@@ -73,6 +79,14 @@ private const(Decoder)* detectDecoder(ref StreamReader sr)
     return null;
 }
 
+// Waits up to `ms` for an audio event. False if the audio server is gone.
+private bool napUntilEvent(long ms)
+{
+    UAudioEvent ev;
+    int got = uauPoll(&ev, ms);
+    return !(got < 0 || (got == 1 && ev.type == AUDIO_EV_SERVER && ev.a == 0));
+}
+
 private int play(string path, int volume)
 {
     auto opened = File.open(path, FileAccessMode.Read);
@@ -102,13 +116,26 @@ private int play(string path, int volume)
         return 1;
     }
 
+    // The ring: RING_SECONDS of sound, as much as the kernel allows; if it will not give that much, half
+    // as much, down to half a second
     UAudioStream strm;
-    strm.sampleRate = info.sampleRate;
-    strm.channels = cast(ubyte)info.channels;
-    strm.format = AUDIO_FMT_S16LE;
-    strm.capacityFrames = info.sampleRate / 2;
-
-    int rc = uauStreamCreate(&strm);
+    uint wantFrames = info.sampleRate * RING_SECONDS;
+    uint maxFrames = cast(uint)(STREAM_MAX_BYTES / (info.channels * 2));
+    if (wantFrames > maxFrames)
+        wantFrames = maxFrames;
+    int rc;
+    for (;;)
+    {
+        strm = UAudioStream.init;
+        strm.sampleRate = info.sampleRate;
+        strm.channels = cast(ubyte)info.channels;
+        strm.format = AUDIO_FMT_S16LE;
+        strm.capacityFrames = wantFrames;
+        rc = uauStreamCreate(&strm);
+        if (rc == AUDIO_OK || rc == AUDIO_ENOSERVER || wantFrames <= info.sampleRate / 2)
+            break;
+        wantFrames /= 2;
+    }
     if (rc != AUDIO_OK)
     {
         if (rc == AUDIO_ENOSERVER)
@@ -149,9 +176,15 @@ private int play(string path, int volume)
     bool ok = true;
     bool serverLost = false;
     ulong lastProgress = uticks();
+    uint sinceNap = 0;                  // frames queued since the server last had a chance to run
 
     while (ok)
     {
+        // Reading the file can take long (a slow USB stick). Do it while more than half of the ring is
+        // queued sound, not when the ring is nearly empty.
+        if (strm.capacityFrames - audioRingFree(&ring) >= strm.capacityFrames / 2)
+            sr.prefetch();
+
         int frames = dec.decode(sr, pcmBuf[], err);
         if (frames < 0)
         {
@@ -175,9 +208,8 @@ private int play(string path, int volume)
                     ok = false;
                     break;
                 }
-                UAudioEvent ev;
-                int got = uauPoll(&ev, PAUSE_MS);
-                if (got < 0 || (got == 1 && ev.type == AUDIO_EV_SERVER && ev.a == 0))
+                sr.prefetch();          // the ring is full: a good time to let the disk keep us waiting
+                if (!napUntilEvent(PAUSE_MS))
                 {
                     printLn("aplay: the audio server has stopped");
                     serverLost = true;
@@ -196,6 +228,20 @@ private int play(string path, int volume)
             {
                 uauStreamCommit(strm.id);
                 lastProgress = uticks();
+                sinceNap += w;
+            }
+        }
+
+        // Filling a big ring takes a while (decoding is not free); without a break the audio server would
+        // not get to run, and the sound would not start, until it is full. Nap briefly every ~60 ms of sound.
+        if (ok && sinceNap >= info.sampleRate / 16)
+        {
+            sinceNap = 0;
+            if (!napUntilEvent(1))
+            {
+                printLn("aplay: the audio server has stopped");
+                serverLost = true;
+                ok = false;
             }
         }
     }
